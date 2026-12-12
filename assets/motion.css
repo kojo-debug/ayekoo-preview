@@ -1,0 +1,60 @@
+/* Ayekoo motion layer: small, light, and off for anyone who prefers reduced motion. */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+
+/* 1. Hover and press feedback on cards and photos */
+.cat,.pro-card,.why,.chan,.step,.cost,.pack,.rev{transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s var(--ease)}
+.pro-card:hover,.why:hover,.chan:hover,.step:hover,.pack:hover,.cost:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line2)}
+.cat:active,.pro-card:active,.pack:active{transform:translateY(0) scale(.985)}
+.cat-photo,.prof-photo{overflow:hidden}
+.cat-photo img,.pro-card img{transition:transform .7s var(--ease)}
+.cat:hover .cat-photo img,.pro-card:hover img{transform:scale(1.04)}
+.btn{transition:transform .3s var(--ease),background-color .3s var(--ease),box-shadow .3s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+
+/* 1. Sections fade up once as they come into view (only when JavaScript is running) */
+.m-on .m-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+.m-on .m-reveal.m-in{opacity:1;transform:none}
+
+/* 3. Depth: gentle tilt on cards (mouse only) and a slower-moving hero background */
+.m-tilt{transform-style:preserve-3d;will-change:transform}
+.m-tilt.m-tilting{transition:transform .15s linear,box-shadow .5s var(--ease)}
+.hero-media{will-change:transform}
+
+/* 2. Animated illustrations on the How it works steps */
+.step-art{display:block;width:100%;aspect-ratio:12/7;height:auto;background:var(--gold-soft);border-radius:var(--r-md);margin:-6px 0 16px}
+.step-art *{transform-box:fill-box}
+.art-paused *{animation:none!important}
+.a-pop{animation:aPop 4s var(--ease) infinite both;transform-origin:center}
+.a-pop2{animation:aPop2 4s var(--ease) infinite both;transform-origin:center}
+.a-pop3{animation:aPop3 4s var(--ease) infinite both;transform-origin:center}
+.a-wave{animation:aWave 1s ease-in-out infinite alternate;transform-origin:center bottom}
+.a-up1{animation:aUp1 4s var(--ease) infinite both}
+.a-up2{animation:aUp2 4s var(--ease) infinite both}
+.a-up3{animation:aUp3 4s var(--ease) infinite both}
+.a-ring{animation:aRing 4s var(--ease) infinite both}
+.a-draw{stroke-dasharray:var(--len);animation:aDraw 4s var(--ease) infinite both}
+.a-draw2{stroke-dasharray:var(--len);animation:aDraw2 4s var(--ease) infinite both}
+.a-press{animation:aPress 4s var(--ease) infinite both;transform-origin:center}
+.a-coin{animation:aCoin 4s var(--ease) infinite both}
+@keyframes aPop{0%,6%{opacity:0;transform:scale(.6)}16%,88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes aPop2{0%,30%{opacity:0;transform:scale(.6)}40%,88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes aPop3{0%,58%{opacity:0;transform:scale(.4)}68%,88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes aWave{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@keyframes aUp1{0%,4%{opacity:0;transform:translateY(18px)}16%,88%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes aUp2{0%,14%{opacity:0;transform:translateY(18px)}26%,88%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes aUp3{0%,24%{opacity:0;transform:translateY(18px)}36%,88%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes aRing{0%,50%{opacity:0}60%,88%{opacity:1}100%{opacity:0}}
+@keyframes aDraw{0%,8%{stroke-dashoffset:var(--len)}40%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:var(--len)}}
+@keyframes aDraw2{0%,36%{stroke-dashoffset:var(--len)}62%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:var(--len)}}
+@keyframes aPress{0%,20%,30%,100%{transform:scale(1)}25%{transform:scale(.9)}}
+@keyframes aCoin{0%,30%{opacity:0;transform:translate(0,0)}36%{opacity:1}62%,88%{opacity:1;transform:translate(78px,0)}100%{opacity:0;transform:translate(78px,0)}}
+
+/* Everything rests, fully visible, for reduced motion */
+@media (prefers-reduced-motion:reduce){
+  .m-on .m-reveal{opacity:1;transform:none;transition:none}
+  .step-art *{animation:none!important}
+  .a-draw,.a-draw2{stroke-dashoffset:0}
+  .hero-media,.m-tilt{transform:none!important}
+  .cat,.pro-card,.why,.chan,.step,.cost,.pack,.rev,.btn,.cat-photo img,.pro-card img{transition:none}
+}
